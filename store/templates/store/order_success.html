@@ -1,0 +1,144 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Order Confirmed | SINGH GARMENTS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'DM Sans',sans-serif;background:#f8f7f4}
+.serif{font-family:'Playfair Display',serif}
+</style>
+</head>
+
+<body class="text-stone-900">
+
+<div class="bg-stone-950 text-stone-200 text-center text-xs tracking-[.2em] py-3">
+THANK YOU FOR SHOPPING WITH US
+</div>
+
+<header class="bg-white border-b border-stone-200">
+<div class="max-w-7xl mx-auto px-5 md:px-10 h-20 flex items-center justify-center">
+<a href="/" class="text-xl md:text-2xl font-bold tracking-[.16em]">
+SINGH <span class="text-amber-700">GARMENTS</span>
+</a>
+</div>
+</header>
+
+<main class="max-w-4xl mx-auto px-5 py-12 md:py-16">
+
+<section class="bg-white border border-stone-200 text-center px-6 py-12 md:py-16">
+
+<div class="mx-auto w-20 h-20 rounded-full border-2 border-amber-700 flex items-center justify-center">
+<svg viewBox="0 0 24 24" fill="none" stroke="#92400e" stroke-width="2" class="w-10 h-10">
+<path stroke-linecap="round" stroke-linejoin="round" d="m5 12 4 4L19 6"/>
+</svg>
+</div>
+
+<p class="text-xs tracking-[.3em] uppercase text-amber-800 font-bold mt-8">Order Successfully Placed</p>
+
+<h1 class="serif text-4xl md:text-5xl mt-4">Thank You!</h1>
+
+<p class="text-stone-500 text-sm mt-4 max-w-md mx-auto leading-7">
+Your order has been received. Thank you for choosing SINGH GARMENTS.
+</p>
+
+<div class="inline-block bg-stone-100 px-7 py-4 mt-8">
+<p class="text-xs text-stone-500 uppercase tracking-widest">Your Order Number</p>
+<p class="text-2xl font-bold mt-2">#{{ order.pk }}</p>
+</div>
+
+</section>
+
+<div class="grid md:grid-cols-2 gap-5 mt-6">
+
+<section class="bg-white border border-stone-200 p-6">
+<p class="text-xs font-bold tracking-[.2em] uppercase text-stone-500">Customer Details</p>
+
+<h2 class="serif text-2xl mt-5">{{ order.customer_name }}</h2>
+
+<p class="text-sm text-stone-600 mt-3">{{ order.phone }}</p>
+
+<div class="border-t border-stone-200 my-5"></div>
+
+<p class="text-xs uppercase tracking-widest text-stone-500 font-bold">Delivery Address</p>
+<p class="text-sm text-stone-700 mt-3 leading-6">{{ order.address }}</p>
+</section>
+
+<section class="bg-white border border-stone-200 p-6">
+<p class="text-xs font-bold tracking-[.2em] uppercase text-stone-500">Order Information</p>
+
+<div class="flex justify-between mt-6 text-sm">
+<span class="text-stone-500">Order ID</span>
+<span class="font-semibold">#{{ order.pk }}</span>
+</div>
+
+<div class="flex justify-between mt-5 text-sm">
+<span class="text-stone-500">Order Status</span>
+<span class="font-semibold capitalize">{{ order.status }}</span>
+</div>
+
+<div class="flex justify-between mt-5 text-sm">
+<span class="text-stone-500">Order Date</span>
+<span class="font-semibold">{{ order.created_at|date:"d M Y" }}</span>
+</div>
+
+<div class="border-t border-stone-200 my-6"></div>
+
+<div class="flex justify-between items-center">
+<span class="font-semibold">Total Amount</span>
+<span class="serif text-3xl font-bold">₹{{ order.total_amount }}</span>
+</div>
+</section>
+
+</div>
+
+<section class="bg-white border border-stone-200 p-6 md:p-8 mt-6">
+<p class="text-xs font-bold tracking-[.2em] uppercase text-stone-500">Your Purchased Items</p>
+
+<div class="space-y-5 mt-7">
+{% for item in order.items.all %}
+<div class="flex gap-4 items-center border-b border-stone-100 pb-5 last:border-0 last:pb-0">
+
+<div class="w-20 h-24 bg-[#eeece7] flex-shrink-0 overflow-hidden">
+{% if item.product and item.product.image %}
+<img src="{{ item.product.image.url }}" alt="{{ item.product_name }}" class="w-full h-full object-cover">
+{% else %}
+<div class="w-full h-full flex items-center justify-center text-stone-400 text-2xl">✧</div>
+{% endif %}
+</div>
+
+<div class="flex-1 min-w-0">
+<h3 class="font-bold">{{ item.product_name }}</h3>
+<p class="text-xs text-stone-500 mt-2">Size: {{ item.size }} | Colour: {{ item.color }}</p>
+<p class="text-xs text-stone-500 mt-2">Quantity: {{ item.quantity }}</p>
+</div>
+
+<div class="font-bold text-sm whitespace-nowrap">
+₹{{ item.price }}
+</div>
+
+</div>
+{% empty %}
+<p class="text-sm text-stone-500">Order items are not available.</p>
+{% endfor %}
+</div>
+</section>
+
+<div class="text-center mt-10">
+<a href="/" class="inline-block bg-stone-950 text-white px-10 py-5 text-xs font-bold tracking-[.2em] hover:bg-amber-800 transition">
+CONTINUE SHOPPING →
+</a>
+<p class="text-xs text-stone-500 mt-6 tracking-widest">SINGH GARMENTS · STYLE THAT SPEAKS FOR YOU</p>
+</div>
+
+</main>
+
+<footer class="bg-stone-950 text-stone-300 py-9 text-center mt-12">
+<p class="tracking-[.2em] font-bold text-sm">SINGH GARMENTS</p>
+<p class="text-xs text-stone-500 mt-3">THANK YOU FOR BEING OUR CUSTOMER.</p>
+</footer>
+
+</body>
+</html>

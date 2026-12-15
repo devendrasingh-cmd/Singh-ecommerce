@@ -1,0 +1,134 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Search Results | SINGH GARMENTS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'DM Sans',sans-serif;background:#f8f7f4}
+.serif{font-family:'Playfair Display',serif}
+.product-image{transition:transform .6s ease}
+.product-card:hover .product-image{transform:scale(1.05)}
+</style>
+</head>
+
+<body class="text-stone-900">
+
+<div class="bg-stone-950 text-stone-200 text-center text-[10px] md:text-xs tracking-[.2em] py-3 px-3">
+DISCOVER YOUR STYLE · SINGH GARMENTS
+</div>
+
+<header class="bg-white border-b border-stone-200">
+<div class="max-w-7xl mx-auto px-5 md:px-10 py-5 flex justify-between items-center gap-4">
+<a href="/" class="text-lg md:text-2xl font-bold tracking-[.14em] whitespace-nowrap">
+SINGH <span class="text-amber-700">GARMENTS</span>
+</a>
+<a href="{% url 'cart' %}" class="border border-stone-300 px-4 py-3 text-xs font-bold tracking-widest hover:bg-stone-950 hover:text-white transition">
+MY BAG ↗
+</a>
+</div>
+</header>
+
+<main class="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-16">
+
+<p class="text-xs tracking-[.3em] uppercase text-amber-700 mb-3">SINGH GARMENTS COLLECTION</p>
+<h1 class="serif text-3xl md:text-5xl">Search Results</h1>
+
+<p class="text-sm text-stone-500 mt-3 mb-8">
+{% if query %}Results for "{{ query }}"{% else %}Explore our collection{% endif %}
+</p>
+
+<form action="{% url 'search_products' %}" method="get" class="flex max-w-2xl mb-12 border border-stone-300 bg-white">
+<input type="search" name="q" value="{{ query }}" placeholder="Search products, Men, Women, Kids..." class="flex-1 min-w-0 px-5 py-4 text-sm outline-none">
+<button type="submit" class="bg-stone-950 text-white px-6 md:px-8 text-xs tracking-widest hover:bg-amber-800 transition">SEARCH</button>
+</form>
+
+<form action="{% url 'search_products' %}" method="get" class="bg-white border border-stone-200 p-5 md:p-6 mb-10 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-4">
+<input type="hidden" name="q" value="{{ query }}">
+
+<div>
+<label class="block text-xs font-bold tracking-widest mb-2">CATEGORY</label>
+<select name="category" class="w-full border border-stone-300 p-3 text-sm bg-white">
+<option value="">All Categories</option>
+<option value="men" {% if selected_category == 'men' %}selected{% endif %}>Men</option>
+<option value="women" {% if selected_category == 'women' %}selected{% endif %}>Women</option>
+<option value="kids" {% if selected_category == 'kids' %}selected{% endif %}>Kids</option>
+</select>
+</div>
+
+<div>
+<label class="block text-xs font-bold tracking-widest mb-2">MIN PRICE (?)</label>
+<input type="number" name="min_price" min="0" step="0.01" value="{{ min_price }}" placeholder="Minimum" class="w-full border border-stone-300 p-3 text-sm">
+</div>
+
+<div>
+<label class="block text-xs font-bold tracking-widest mb-2">MAX PRICE (?)</label>
+<input type="number" name="max_price" min="0" step="0.01" value="{{ max_price }}" placeholder="Maximum" class="w-full border border-stone-300 p-3 text-sm">
+</div>
+
+<div>
+<label class="block text-xs font-bold tracking-widest mb-2">SORT BY</label>
+<select name="sort" class="w-full border border-stone-300 p-3 text-sm bg-white">
+<option value="newest" {% if selected_sort == 'newest' %}selected{% endif %}>Newest First</option>
+<option value="price_low" {% if selected_sort == 'price_low' %}selected{% endif %}>Price: Low to High</option>
+<option value="price_high" {% if selected_sort == 'price_high' %}selected{% endif %}>Price: High to Low</option>
+<option value="name" {% if selected_sort == 'name' %}selected{% endif %}>Name: A to Z</option>
+</select>
+</div>
+
+<div class="flex items-end gap-2">
+<button type="submit" class="flex-1 bg-stone-950 text-white p-3 text-xs font-bold tracking-widest hover:bg-amber-800">APPLY</button>
+<a href="{% url 'search_products' %}?q={{ query|urlencode }}" class="border border-stone-300 p-3 text-xs font-bold tracking-widest hover:bg-stone-100">RESET</a>
+</div>
+</form>
+
+{% if products %}
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-8">
+{% for product in products %}
+<a href="{% url 'product_detail' product.pk %}" class="product-card group">
+<div class="bg-white overflow-hidden aspect-[3/4]">
+{% if product.image %}
+<img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image w-full h-full object-cover">
+{% else %}
+<div class="w-full h-full flex items-center justify-center text-stone-400">No Image</div>
+{% endif %}
+</div>
+<div class="pt-4">
+<p class="text-[10px] uppercase tracking-widest text-amber-700">{{ product.category }}</p>
+<h3 class="text-sm md:text-base font-medium mt-1">{{ product.name }}</h3>
+<p class="text-sm mt-2">₹{{ product.price }}</p>
+</div>
+</a>
+{% endfor %}
+</div>
+
+{% if page_obj.has_other_pages %}
+<div class="flex justify-center items-center gap-5 mt-12">
+{% if page_obj.has_previous %}
+<a href="?q={{ query|urlencode }}&category={{ selected_category }}&min_price={{ min_price }}&max_price={{ max_price }}&sort={{ selected_sort }}&page={{ page_obj.previous_page_number }}" class="border border-stone-300 px-5 py-3 text-xs font-bold tracking-widest hover:bg-stone-950 hover:text-white">PREVIOUS</a>
+{% endif %}
+<span class="text-sm text-stone-600">Page {{ page_obj.number }} of {{ page_obj.paginator.num_pages }}</span>
+{% if page_obj.has_next %}
+<a href="?q={{ query|urlencode }}&category={{ selected_category }}&min_price={{ min_price }}&max_price={{ max_price }}&sort={{ selected_sort }}&page={{ page_obj.next_page_number }}" class="border border-stone-300 px-5 py-3 text-xs font-bold tracking-widest hover:bg-stone-950 hover:text-white">NEXT</a>
+{% endif %}
+</div>
+{% endif %}
+
+{% else %}
+<div class="text-center py-20 border border-stone-200 bg-white">
+<h2 class="serif text-2xl md:text-3xl">No Products Found</h2>
+<p class="text-sm text-stone-500 mt-3">Try another product name or category.</p>
+<a href="/" class="inline-block mt-7 bg-stone-950 text-white px-7 py-3 text-xs tracking-widest hover:bg-amber-800 transition">BACK TO HOME</a>
+</div>
+{% endif %}
+
+</main>
+
+<footer class="bg-stone-950 text-stone-300 py-8 text-center text-xs tracking-widest">
+© {% now "Y" %} SINGH GARMENTS. ALL RIGHTS RESERVED.
+</footer>
+
+</body>
+</html>

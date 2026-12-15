@@ -1,0 +1,44 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Login | SINGH GARMENTS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f7f5f0] text-[#171717] min-h-screen">
+    <header class="bg-black text-white text-center py-6">
+        <a href="{% url 'home' %}" class="text-2xl tracking-[0.25em] font-serif">SINGH GARMENTS</a>
+    </header>
+    <main class="max-w-md mx-auto px-6 py-12">
+        <div class="bg-white p-8 shadow-xl border border-stone-200">
+            <p class="text-xs tracking-[0.3em] text-amber-700 text-center">WELCOME BACK</p>
+            <h1 class="text-3xl font-serif text-center mt-3 mb-2">Customer Login</h1>
+            <p class="text-sm text-stone-500 text-center mb-8">Login to access your account and orders.</p>
+            <form method="POST" class="space-y-5">
+                {% csrf_token %}
+                <input type="hidden" name="next" value="{{ next }}">
+                {% for field in form %}
+                    <div>
+                        <label for="{{ field.id_for_label }}" class="block text-sm font-semibold mb-2">{{ field.label }}</label>
+                        <input type="{{ field.field.widget.input_type }}" name="{{ field.html_name }}" id="{{ field.id_for_label }}" required="{{ field.field.required }}" class="w-full border border-stone-300 px-4 py-3 outline-none focus:border-amber-700">
+                        {% for error in field.errors %}
+                            <p class="text-red-600 text-xs mt-1">{{ error }}</p>
+                        {% endfor %}
+                    </div>
+                {% endfor %}
+                {% for error in form.non_field_errors %}
+                    <p class="text-red-600 text-sm">{{ error }}</p>
+                {% endfor %}
+                <button class="w-full bg-black text-white py-4 text-xs tracking-[0.2em] hover:bg-amber-800">LOGIN</button>
+            </form>
+            <p class="text-right mt-3">
+                <a href="{% url 'password_reset' %}" class="text-sm text-amber-800 font-semibold">Forgot Password?</a>
+            </p>
+            <p class="text-sm text-center text-stone-600 mt-6">New customer?
+                <a href="{% url 'register' %}" class="text-amber-800 font-semibold">Create Account</a>
+            </p>
+        </div>
+    </main>
+</body>
+</html>

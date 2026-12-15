@@ -1,0 +1,301 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>SINGH GARMENTS | Premium Fashion</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2&#9829;family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'DM Sans',sans-serif;background:#f8f7f4}
+.serif{font-family:'Playfair Display',serif}
+.product-image{transition:transform .6s ease}
+.product-card:hover .product-image{transform:scale(1.05)}
+</style>
+</head>
+
+<body class="text-stone-900">
+
+<div class="bg-stone-950 text-stone-200 text-center text-[10px] md:text-xs tracking-[.2em] py-3 px-3">
+DISCOVER YOUR STYLE · SINGH GARMENTS
+</div>
+
+<header class="bg-white border-b border-stone-200 sticky top-0 z-40">
+<div class="max-w-7xl mx-auto px-5 md:px-10 h-20 flex items-center justify-between gap-4">
+
+<a href="/" class="text-lg md:text-2xl font-bold tracking-[.14em] whitespace-nowrap">
+SINGH <span class="text-amber-700">GARMENTS</span>
+</a>
+
+<nav class="hidden md:flex items-center gap-3 text-[10px] font-bold tracking-widest whitespace-nowrap flex-shrink-0">
+<a href="#home" class="hover:text-amber-800">HOME</a>
+<a href="#men" class="hover:text-amber-800">MEN</a>
+<a href="#women" class="hover:text-amber-800">WOMEN</a>
+<a href="#kids" class="hover:text-amber-800">KIDS</a>
+<a href="#collection" class="hover:text-amber-800">COLLECTION</a>
+<a href="{% url 'wishlist' %}" class="hover:text-amber-800">WISHLIST</a>
+{% if user.is_authenticated %}
+<a href="{% url 'account' %}" class="hover:text-amber-800">ACCOUNT</a>
+<form method="POST" action="{% url 'logout' %}" class="inline flex-shrink-0">
+    {% csrf_token %}
+    <button type="submit" class="hover:text-amber-800">LOGOUT</button>
+</form>
+{% else %}
+<a href="{% url 'login' %}" class="hover:text-amber-800">LOGIN</a>
+<a href="{% url 'register' %}" class="hover:text-amber-800">REGISTER</a>
+{% endif %}
+</nav>
+
+<form action="{% url 'search_products' %}" method="get" class="hidden lg:flex flex-shrink-0 items-center border border-stone-300 bg-white">
+    <input type="search" name="q" placeholder="Search collection..." class="w-36 px-3 py-3 text-xs outline-none bg-transparent" />
+    <button type="submit" class="px-4 py-3 text-xs tracking-widest bg-stone-950 text-white hover:bg-amber-800 transition">SEARCH</button>
+</form>
+<a href="{% url 'cart' %}" class="border border-stone-300 px-3 md:px-4 py-3 text-xs font-bold tracking-widest whitespace-nowrap flex-shrink-0 hover:bg-stone-950 hover:text-white transition">
+MY BAG ↗
+</a>
+
+</div>
+</header>
+<form action="{% url 'search_products' %}" method="get" class="lg:hidden px-5 py-3 bg-[#f8f6f1]">
+    <div class="flex border border-stone-300 bg-white">
+        <input type="search" name="q" placeholder="Search Men, Women, Kids..." class="flex-1 min-w-0 px-4 py-3 text-sm outline-none bg-transparent" />
+        <button type="submit" class="px-5 bg-stone-950 text-white text-xs tracking-widest">SEARCH</button>
+    </div>
+</form>
+
+
+<main>
+
+<!-- HERO -->
+<section id="home" class="relative bg-[#e9e5dd] overflow-hidden">
+<div class="max-w-7xl mx-auto grid md:grid-cols-2 min-h-[520px] md:min-h-[650px]">
+
+<div class="flex flex-col justify-center px-7 md:px-14 lg:px-20 py-16 order-2 md:order-1">
+<p class="text-amber-800 text-xs font-bold tracking-[.3em] uppercase">The New Collection</p>
+
+<h1 class="serif text-5xl md:text-6xl lg:text-7xl leading-[1.12] mt-7">
+Style is a way of <span class="italic text-amber-800">life.</span>
+</h1>
+
+<p class="text-stone-600 text-sm md:text-base leading-7 mt-7 max-w-md">
+Discover fashion that brings together comfort, confidence and timeless style. Find your perfect look with SINGH GARMENTS.
+</p>
+
+<div class="flex flex-wrap gap-4 mt-9">
+<a href="#collection" class="bg-stone-950 text-white px-8 py-4 text-xs font-bold tracking-[.17em] hover:bg-amber-800 transition">
+EXPLORE COLLECTION →
+</a>
+<a href="#about" class="border border-stone-400 px-8 py-4 text-xs font-bold tracking-[.17em] hover:bg-white transition">
+OUR STORY
+</a>
+</div>
+
+<p class="text-[10px] tracking-[.25em] text-stone-500 mt-12 uppercase">Elegance · Comfort · Confidence</p>
+</div>
+
+<div class="min-h-[300px] md:min-h-full order-1 md:order-2 relative overflow-hidden">
+<img
+src="/static/store/images/hero-models.png"
+alt="SINGH GARMENTS Fashion Collection"
+class="absolute inset-0 w-full h-full object-cover object-center"
+/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/10 to-transparent"></div>
+</div>
+
+</div>
+</section>
+
+<!-- COLLECTION CATEGORIES -->
+<section class="max-w-7xl mx-auto px-5 md:px-10 py-20">
+<div class="text-center mb-12">
+<p class="text-xs tracking-[.3em] uppercase text-amber-800 font-bold">Find Your Style</p>
+<h2 class="serif text-4xl md:text-5xl mt-4">Shop By Collection<span class="text-amber-700">.</span></h2>
+<p class="text-sm text-stone-500 mt-4">Explore styles made for every moment.</p>
+</div>
+
+<div class="grid grid-cols-1 sm:grid-cols-3 gap-5">
+
+<a href="#men" class="group bg-[#e7e1d7] min-h-64 flex flex-col justify-end p-8 hover:bg-[#ded5c8] transition">
+<p class="text-xs tracking-[.2em] text-stone-600 uppercase">The Collection</p>
+<h3 class="serif text-4xl mt-2">Men</h3>
+<span class="text-xs tracking-widest mt-5 font-bold">EXPLORE →</span>
+</a>
+
+<a href="#women" class="group bg-[#e9ddd9] min-h-64 flex flex-col justify-end p-8 hover:bg-[#dfd0ca] transition">
+<p class="text-xs tracking-[.2em] text-stone-600 uppercase">The Collection</p>
+<h3 class="serif text-4xl mt-2">Women</h3>
+<span class="text-xs tracking-widest mt-5 font-bold">EXPLORE →</span>
+</a>
+
+<a href="#kids" class="group bg-[#e2e4d9] min-h-64 flex flex-col justify-end p-8 hover:bg-[#d6dacb] transition">
+<p class="text-xs tracking-[.2em] text-stone-600 uppercase">The Collection</p>
+<h3 class="serif text-4xl mt-2">Kids</h3>
+<span class="text-xs tracking-widest mt-5 font-bold">EXPLORE →</span>
+</a>
+
+</div>
+</section>
+
+<!-- PRODUCTS -->
+<section id="collection" class="bg-white py-20">
+<div class="max-w-7xl mx-auto px-5 md:px-10">
+
+<div class="flex flex-wrap justify-between items-end gap-5 mb-12">
+<div>
+<p class="text-xs tracking-[.3em] uppercase text-amber-800 font-bold">Handpicked For You</p>
+<h2 class="serif text-4xl md:text-5xl mt-4">Latest Arrivals<span class="text-amber-700">.</span></h2>
+</div>
+<p class="text-sm text-stone-500">Fresh styles. Timeless choices.</p>
+</div>
+
+{% if products %}
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-7">
+
+{% for product in products %}
+<article class="product-card group min-w-0 relative">
+
+<a href="{% url 'product_detail' product.pk %}" class="block overflow-hidden bg-[#eeece7] relative">
+{% if product.image %}
+<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy" class="product-image w-full aspect-[3/4] object-cover">
+{% else %}
+<div class="aspect-[3/4] flex items-center justify-center text-stone-400">
+<span class="serif text-5xl">SG</span>
+</div>
+{% endif %}
+
+<span class="absolute top-3 right-3 bg-white text-stone-950 text-[9px] tracking-widest px-3 py-2 shadow-sm">NEW ARRIVAL</span>
+
+{% if product.discount_price %}
+<span class="absolute top-3 left-3 bg-amber-700 text-white text-[9px] tracking-widest px-3 py-2">SALE</span>
+{% endif %}
+</a>
+<form method="post" action="{% url 'wishlist_toggle' product.pk %}" class="absolute top-14 right-3 z-10">
+{% csrf_token %}
+<button type="submit" aria-label="Toggle wishlist" class="w-10 h-10 rounded-full bg-white shadow-md text-xl hover:text-amber-700 transition">
+{% if product.pk|stringformat:"s" in wishlist_ids %}&#9829;{% else %}&#9829;{% endif %}
+</button>
+</form>
+
+<div class="pt-4">
+<p class="text-[10px] uppercase tracking-[.2em] text-amber-800 font-bold">{{ product.get_category_display }}</p>
+<a href="{% url 'product_detail' product.pk %}">
+<h3 class="font-semibold text-sm md:text-base mt-2 truncate hover:text-amber-800">{{ product.name }}</h3>
+</a>
+
+<div class="flex flex-wrap items-center gap-2 mt-3">
+{% if product.discount_price %}
+<span class="font-bold text-sm">₹{{ product.discount_price }}</span>
+<span class="text-xs text-stone-400 line-through">₹{{ product.price }}</span>
+{% else %}
+<span class="font-bold text-sm">₹{{ product.price }}</span>
+{% endif %}
+</div>
+
+<a href="{% url 'product_detail' product.pk %}" class="block text-center border border-stone-300 py-3 mt-4 text-[10px] md:text-xs font-bold tracking-widest hover:bg-stone-950 hover:text-white transition">
+VIEW PRODUCT →
+</a>
+</div>
+
+</article>
+{% endfor %}
+
+</div>
+{% else %}
+<div class="text-center py-16 border border-stone-200">
+<p class="serif text-3xl">Something stylish is coming.</p>
+<p class="text-sm text-stone-500 mt-3">New products will appear here soon.</p>
+</div>
+{% endif %}
+
+</div>
+</section>
+
+<!-- CATEGORY PRODUCT SECTIONS -->
+{% for category, heading, section_id in category_sections %}
+<section id="{{ section_id }}" class="py-16 md:py-20 {% cycle 'bg-[#f8f7f4]' 'bg-white' 'bg-[#f8f7f4]' %}">
+<div class="max-w-7xl mx-auto px-5 md:px-10">
+
+<div class="mb-9">
+<p class="text-xs tracking-[.25em] uppercase text-amber-800 font-bold">Explore The Collection</p>
+<h2 class="serif text-4xl mt-3">{{ heading }} Collection<span class="text-amber-700">.</span></h2>
+</div>
+
+<div class="grid grid-cols-2 lg:grid-cols-4 gap-4 md:gap-7">
+{% for product in products %}
+{% if product.category == category %}
+<article class="product-card min-w-0 relative">
+<a href="{% url 'product_detail' product.pk %}" class="block overflow-hidden bg-[#eeece7] relative">
+{% if product.image %}
+<img src="{{ product.image.url }}" alt="{{ product.name }}" loading="lazy" class="product-image w-full aspect-[3/4] object-cover">
+{% else %}
+<div class="aspect-[3/4] flex items-center justify-center text-stone-400 serif text-5xl">SG</div>
+{% endif %}
+<span class="absolute top-3 right-3 bg-white text-stone-950 text-[9px] tracking-widest px-3 py-2 shadow-sm">NEW ARRIVAL</span>
+{% if product.discount_price %}
+<span class="absolute top-3 left-3 bg-amber-700 text-white text-[9px] tracking-widest px-3 py-2">SALE</span>
+{% endif %}
+</a>
+<form method="post" action="{% url 'wishlist_toggle' product.pk %}" class="absolute top-14 right-3 z-10">
+{% csrf_token %}
+<button type="submit" aria-label="Toggle wishlist" class="w-10 h-10 rounded-full bg-white shadow-md text-xl hover:text-amber-700 transition">
+{% if product.pk|stringformat:"s" in wishlist_ids %}&#9829;{% else %}&#9829;{% endif %}
+</button>
+</form>
+<div class="pt-4">
+<a href="{% url 'product_detail' product.pk %}" class="font-semibold text-sm hover:text-amber-800">{{ product.name }}</a>
+<p class="text-sm font-bold mt-2">
+{% if product.discount_price %}₹{{ product.discount_price }}{% else %}₹{{ product.price }}{% endif %}
+</p>
+<a href="{% url 'product_detail' product.pk %}" class="inline-block text-[10px] tracking-widest font-bold mt-3 underline underline-offset-4">VIEW PRODUCT →</a>
+</div>
+</article>
+{% endif %}
+{% endfor %}
+</div>
+
+</div>
+</section>
+{% endfor %}
+
+<!-- BRAND MESSAGE -->
+<section id="about" class="bg-stone-950 text-white py-20 md:py-28">
+<div class="max-w-4xl mx-auto px-6 text-center">
+<p class="text-xs tracking-[.3em] uppercase text-amber-500 font-bold">Our Philosophy</p>
+<h2 class="serif text-4xl md:text-6xl mt-6 leading-tight">Wear confidence.<br><span class="italic text-amber-500">Live your style.</span></h2>
+<p class="text-stone-400 text-sm md:text-base leading-7 mt-7 max-w-xl mx-auto">
+At SINGH GARMENTS, we believe great style begins with feeling confident. Explore collections designed to complement your everyday moments.
+</p>
+<a href="#collection" class="inline-block border border-stone-500 px-9 py-4 mt-9 text-xs font-bold tracking-[.2em] hover:bg-white hover:text-stone-950 transition">
+DISCOVER MORE →
+</a>
+</div>
+</section>
+
+</main>
+
+<footer class="bg-[#171614] text-stone-300 pt-12 pb-8">
+<div class="max-w-7xl mx-auto px-5 md:px-10">
+<div class="flex flex-col md:flex-row justify-between gap-8 pb-10 border-b border-stone-700">
+<div>
+<h2 class="text-xl font-bold tracking-[.15em]">SINGH <span class="text-amber-600">GARMENTS</span></h2>
+<p class="text-xs text-stone-500 mt-4">STYLE THAT SPEAKS FOR YOU.</p>
+</div>
+<div class="flex flex-wrap gap-7 text-xs tracking-widest">
+<a href="/" class="hover:text-amber-500">HOME</a>
+<a href="#men" class="hover:text-amber-500">MEN</a>
+<a href="#women" class="hover:text-amber-500">WOMEN</a>
+<a href="#kids" class="hover:text-amber-500">KIDS</a>
+<a href="{% url 'cart' %}" class="hover:text-amber-500">MY BAG</a>
+</div>
+</div>
+<p class="text-center text-[10px] text-stone-500 tracking-widest pt-7">© {% now "Y" %} SINGH GARMENTS. ALL RIGHTS RESERVED.</p>
+</div>
+</footer>
+
+</body>
+</html>
+
+
+
+
+

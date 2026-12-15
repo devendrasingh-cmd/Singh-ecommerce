@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+venv/
+.venv/
+__pycache__/
+*.py[cod]
+*.sqlite3
+staticfiles/
+.pytest_cache/
+.idea/
+
+# Local backups and database dumps
+backup*/
+backup_*/
+*.dump
+*.backup*
+
+# Temporary helper scripts
+auth_step*.py
+add_*.py
+fix_*.py
+create_password_templates.py
+update_registration_email.py
+email_setup_review.txt

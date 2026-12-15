@@ -1,0 +1,73 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>My Wishlist | SINGH GARMENTS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'DM Sans',sans-serif;background:#f8f7f4}
+.serif{font-family:'Playfair Display',serif}
+.product-image{transition:transform .6s ease}
+.product-card:hover .product-image{transform:scale(1.05)}
+</style>
+</head>
+<body class="text-stone-900">
+
+<div class="bg-stone-950 text-stone-200 text-center text-xs tracking-widest py-3">
+SINGH GARMENTS · YOUR PERSONAL COLLECTION
+</div>
+
+<header class="bg-white border-b border-stone-200">
+<div class="max-w-7xl mx-auto px-5 md:px-10 py-5 flex justify-between items-center">
+<a href="/" class="text-lg md:text-2xl font-bold tracking-widest">SINGH <span class="text-amber-700">GARMENTS</span></a>
+<a href="{% url 'cart' %}" class="border border-stone-300 px-5 py-3 text-xs tracking-widest">MY BAG ↗</a>
+</div>
+</header>
+
+<main class="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-16">
+<p class="text-xs tracking-[.3em] uppercase text-amber-700 mb-3">SAVED WITH LOVE</p>
+<h1 class="serif text-4xl md:text-5xl">My Wishlist<span class="text-amber-700">.</span></h1>
+<p class="text-sm text-stone-500 mt-3 mb-10">Your favourite styles, all in one place.</p>
+
+{% if products %}
+<div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-5 md:gap-8">
+{% for product in products %}
+<article class="group min-w-0">
+<a href="{% url 'product_detail' product.pk %}" class="block overflow-hidden bg-white">
+{% if product.image %}
+<img src="{{ product.image.url }}" alt="{{ product.name }}" class="product-image w-full aspect-[3/4] object-cover">
+{% else %}
+<div class="aspect-[3/4] flex items-center justify-center text-stone-400 serif text-5xl">SG</div>
+{% endif %}
+</a>
+<div class="pt-4">
+<p class="text-[10px] uppercase tracking-widest text-amber-700">{{ product.get_category_display }}</p>
+<a href="{% url 'product_detail' product.pk %}" class="font-semibold text-sm mt-2 block">{{ product.name }}</a>
+<p class="font-bold text-sm mt-2">
+{% if product.discount_price %}₹{{ product.discount_price }}{% else %}₹{{ product.price }}{% endif %}
+</p>
+<form method="post" action="{% url 'wishlist_toggle' product.pk %}">
+{% csrf_token %}
+<button type="submit" class="w-full border border-stone-300 py-3 mt-4 text-xs tracking-widest hover:bg-stone-950 hover:text-white transition">REMOVE ♡</button>
+</form>
+</div>
+</article>
+{% endfor %}
+</div>
+{% else %}
+<div class="bg-white border border-stone-200 text-center py-20 px-5">
+<div class="text-5xl text-amber-700 mb-5">♡</div>
+<h2 class="serif text-2xl md:text-3xl">Your wishlist is waiting</h2>
+<p class="text-sm text-stone-500 mt-3">Save your favourite styles here.</p>
+<a href="/" class="inline-block mt-7 bg-stone-950 text-white px-8 py-4 text-xs tracking-widest hover:bg-amber-800 transition">EXPLORE COLLECTION</a>
+</div>
+{% endif %}
+</main>
+
+<footer class="bg-stone-950 text-stone-300 py-8 text-center text-xs tracking-widest">
+© {% now "Y" %} SINGH GARMENTS. ALL RIGHTS RESERVED.
+</footer>
+</body>
+</html>

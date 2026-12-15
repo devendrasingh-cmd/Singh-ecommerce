@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Account | SINGH GARMENTS</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-[#f7f5f0] text-[#171717] min-h-screen">
+    <header class="bg-black text-white px-6 py-6 flex flex-wrap justify-between items-center gap-4">
+        <a href="{% url 'home' %}" class="text-xl tracking-[0.2em] font-serif">SINGH GARMENTS</a>
+        <div class="flex items-center gap-5 text-xs tracking-widest">
+            <a href="{% url 'home' %}" class="hover:text-amber-400">HOME</a>
+            <form method="POST" action="{% url 'logout' %}">
+                {% csrf_token %}
+                <button class="hover:text-amber-400">LOGOUT</button>
+            </form>
+        </div>
+    </header>
+    <main class="max-w-5xl mx-auto px-6 py-12">
+        <p class="text-xs tracking-[0.3em] text-amber-700">CUSTOMER DASHBOARD</p>
+        <h1 class="text-4xl font-serif mt-2">My Account</h1>
+        <section class="bg-white border border-stone-200 p-6 mt-8">
+            <h2 class="text-xl font-serif mb-3">Account Details</h2>
+            <p class="text-sm text-stone-600">Username: <strong class="text-black">{{ request.user.username }}</strong></p>
+            <p class="text-sm text-stone-600 mt-2">Email: <strong class="text-black">{{ request.user.email|default:"Not provided" }}</strong></p>
+        </section>
+        <section class="mt-10">
+            <h2 class="text-2xl font-serif mb-5">My Orders</h2>
+            {% if orders %}
+                <div class="space-y-4">
+                    {% for order in orders %}
+                        <article class="bg-white border border-stone-200 p-5">
+                            <div class="flex flex-wrap justify-between gap-3">
+                                <div>
+                                    <p class="font-semibold">Order #{{ order.id }}</p>
+                                    <p class="text-xs text-stone-500 mt-1">{{ order.created_at|date:"d M Y, h:i A" }}</p>
+                                </div>
+                                <div class="text-right">
+                                    <p class="font-semibold">₹{{ order.total_amount }}</p>
+                                    <p class="text-xs uppercase tracking-widest text-amber-800 mt-1">{{ order.status }}</p>
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            {% else %}
+                <div class="bg-white border border-stone-200 p-8 text-center">
+                    <p class="text-stone-600">You haven't placed any orders yet.</p>
+                    <a href="{% url 'home' %}" class="inline-block mt-5 bg-black text-white px-7 py-3 text-xs tracking-widest">SHOP NOW</a>
+                </div>
+            {% endif %}
+        </section>
+    </main>
+</body>
+</html>

@@ -1,0 +1,246 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ product.name }} | SINGH GARMENTS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'DM Sans',sans-serif;background:#f8f7f4}
+.serif{font-family:'Playfair Display',serif}
+</style>
+</head>
+<body class="text-stone-900">
+
+<div class="bg-stone-950 text-stone-200 text-center text-xs tracking-[.2em] py-3">
+  ELEVATE YOUR EVERYDAY STYLE
+</div>
+
+<header class="bg-white border-b border-stone-200">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 h-20 flex items-center justify-between">
+    <a href="/" class="text-xl md:text-2xl font-bold tracking-[.16em]">SINGH <span class="text-amber-700">GARMENTS</span></a>
+    <nav class="flex items-center gap-6 text-sm font-semibold">
+      <a href="/" class="hidden sm:block hover:text-amber-700">Home</a>
+      <a href="{% url 'cart' %}" class="border border-stone-300 px-5 py-2.5 hover:bg-stone-950 hover:text-white transition">MY BAG ↗</a>
+    </nav>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-5 md:px-10 py-8 md:py-14">
+  <div class="text-xs text-stone-500 tracking-widest uppercase mb-8">
+    <a href="/" class="hover:text-amber-700">Home</a> / {{ product.get_category_display }} / {{ product.name }}
+  </div>
+
+  <div class="grid lg:grid-cols-2 gap-10 lg:gap-20 items-start">
+    <div class="bg-[#eeece7] rounded-sm overflow-hidden">
+      {% if product.image %}
+        <img src="{{ product.image.url }}" alt="{{ product.name }}" class="w-full aspect-[4/5] object-cover">
+      {% else %}
+        <div class="aspect-[4/5] flex flex-col items-center justify-center text-stone-400">
+          <span class="text-6xl">✧</span>
+          <span class="mt-4 tracking-[.25em] text-sm">SINGH GARMENTS</span>
+        </div>
+      {% endif %}
+    </div>
+
+    <section class="lg:sticky lg:top-8 py-2">
+      <p class="text-amber-800 text-xs font-bold tracking-[.25em] uppercase">{{ product.get_category_display }} Collection</p>
+      <h1 class="serif text-4xl md:text-5xl leading-tight mt-4">{{ product.name }}</h1>
+
+      <div class="flex items-center gap-4 mt-6">
+        {% if product.discount_price %}
+          <span class="text-2xl font-bold">₹{{ product.discount_price }}</span>
+          <span class="text-lg text-stone-400 line-through">₹{{ product.price }}</span>
+          <span class="text-xs bg-amber-100 text-amber-900 px-3 py-1 font-bold">SPECIAL PRICE</span>
+        {% else %}
+          <span class="text-2xl font-bold">₹{{ product.price }}</span>
+        {% endif %}
+      </div>
+
+      <div class="h-px bg-stone-200 my-8"></div>
+
+      <h2 class="text-sm font-bold tracking-widest uppercase mb-3">Product Description</h2>
+      <p class="text-stone-600 leading-7">{{ product.description }}</p>
+
+      <div class="mt-9">
+        <div class="flex items-center justify-between mb-3">
+          <label for="variant" class="text-sm font-bold tracking-widest uppercase">Choose Size & Colour</label>
+          <span class="text-xs text-stone-500">Select your variant</span>
+        </div>
+
+        {% if variants %}
+        <form method="post" action="{% url 'add_to_cart' product.pk %}" id="productForm">
+          {% csrf_token %}
+          <select name="variant_id" id="variant" required class="w-full bg-white border border-stone-300 rounded-sm px-4 py-4 text-sm focus:outline-none focus:border-amber-700">
+            <option value="">Select size / colour</option>
+            {% for variant in variants %}
+              <option value="{{ variant.pk }}" data-stock="{{ variant.stock }}">
+                Size: {{ variant.size }} — {{ variant.color }} ({{ variant.stock }} available)
+              </option>
+            {% endfor %}
+          </select>
+
+          <div class="mt-6 flex items-center justify-between">
+            <label for="quantity" class="text-sm font-bold tracking-widest uppercase">Quantity</label>
+            <span id="stockText" class="text-xs text-stone-500">Choose a variant first</span>
+          </div>
+
+          <input id="quantity" name="quantity" type="number" min="1" value="1" required disabled
+            class="mt-3 w-28 bg-white border border-stone-300 px-4 py-3 focus:outline-none focus:border-amber-700">
+
+          <button id="addButton" type="submit" disabled
+            class="w-full mt-6 bg-stone-950 text-white py-5 text-sm font-bold tracking-[.2em] hover:bg-amber-800 transition disabled:opacity-40 disabled:cursor-not-allowed">
+            ADD TO BAG &nbsp; →
+          </button>
+        </form>
+        {% else %}
+          <div class="border border-stone-300 bg-white p-5 text-sm text-stone-600">
+            This product currently has no available size and colour variants.
+          </div>
+        {% endif %}
+      </div>
+
+      <div class="grid grid-cols-2 gap-4 mt-9 border-t border-stone-200 pt-6">
+        <div class="flex gap-3 items-center">
+          <span class="text-xl">✧</span>
+          <div><p class="text-xs font-bold">QUALITY FIRST</p><p class="text-xs text-stone-500 mt-1">Carefully selected styles</p></div>
+        </div>
+        <div class="flex gap-3 items-center">
+          <span class="text-xl">♡</span>
+          <div><p class="text-xs font-bold">MADE FOR YOU</p><p class="text-xs text-stone-500 mt-1">Style meets comfort</p></div>
+        </div>
+      </div>
+      <a href="/" class="inline-block mt-9 text-sm underline underline-offset-4 hover:text-amber-800">← Continue shopping</a>
+    </section>
+  </div>
+
+  <section id="customer-reviews" class="mt-20 border-t border-stone-200 pt-12">
+    <div class="grid md:grid-cols-2 gap-12">
+
+      <div>
+        <p class="text-amber-800 text-xs font-bold tracking-[.25em] uppercase">Customer Feedback</p>
+        <h2 class="serif text-3xl md:text-4xl mt-3">Reviews & Ratings</h2>
+
+        <div class="mt-6 flex items-center gap-4">
+          <span class="serif text-5xl">{{ average_rating|floatformat:1 }}</span>
+          <div>
+            <p class="text-amber-700 text-xl">?????</p>
+            <p class="text-xs text-stone-500 mt-1">{{ review_count }} customer review{{ review_count|pluralize }}</p>
+          </div>
+        </div>
+
+        {% if review_submitted %}
+          <div class="mt-6 bg-amber-50 border border-amber-200 p-4 text-sm text-amber-900">
+            Thank you! Your review has been submitted and is waiting for approval.
+          </div>
+        {% endif %}
+
+        {% if request.GET.review_error == '1' %}
+          <div class="mt-6 bg-red-50 border border-red-200 p-4 text-sm text-red-800">
+            Please fill in all review fields correctly and select a rating.
+          </div>
+        {% endif %}
+
+        <div class="mt-8 space-y-6">
+          {% for review in reviews %}
+            <article class="border-b border-stone-200 pb-6">
+              <div class="flex items-center justify-between gap-3">
+                <h3 class="font-bold">{{ review.title }}</h3>
+                <span class="text-amber-700 tracking-wider">{{ review.rating }} / 5 ?</span>
+              </div>
+              <p class="text-sm text-stone-600 leading-7 mt-3">{{ review.comment|linebreaksbr }}</p>
+              <div class="flex justify-between gap-3 mt-4 text-xs text-stone-500">
+                <span>By {{ review.customer_name }}</span>
+                <span>{{ review.created_at|date:"d M Y" }}</span>
+              </div>
+            </article>
+          {% empty %}
+            <p class="text-sm text-stone-500 py-5">No approved reviews yet. Be the first to share your experience.</p>
+          {% endfor %}
+        </div>
+      </div>
+
+      <div class="bg-white border border-stone-200 p-6 md:p-8 h-fit">
+        <h3 class="serif text-2xl">Write a Review</h3>
+        <p class="text-sm text-stone-500 mt-2">Share your experience with this product.</p>
+
+        <form method="post" action="{% url 'submit_review' product.pk %}" class="mt-7 space-y-5">
+          {% csrf_token %}
+
+          <div>
+            <label for="review-name" class="block text-xs font-bold tracking-widest uppercase mb-2">Your Name</label>
+            <input id="review-name" name="customer_name" type="text" maxlength="100" required
+              class="w-full border border-stone-300 px-4 py-3 text-sm focus:outline-none focus:border-amber-700">
+          </div>
+
+          <div>
+            <label for="review-rating" class="block text-xs font-bold tracking-widest uppercase mb-2">Your Rating</label>
+            <select id="review-rating" name="rating" required
+              class="w-full border border-stone-300 bg-white px-4 py-3 text-sm focus:outline-none focus:border-amber-700">
+              <option value="">Select your rating</option>
+              <option value="5">????? - Excellent</option>
+              <option value="4">???? - Very Good</option>
+              <option value="3">??? - Good</option>
+              <option value="2">?? - Fair</option>
+              <option value="1">? - Poor</option>
+            </select>
+          </div>
+
+          <div>
+            <label for="review-title" class="block text-xs font-bold tracking-widest uppercase mb-2">Review Title</label>
+            <input id="review-title" name="title" type="text" maxlength="150" required
+              class="w-full border border-stone-300 px-4 py-3 text-sm focus:outline-none focus:border-amber-700">
+          </div>
+
+          <div>
+            <label for="review-comment" class="block text-xs font-bold tracking-widest uppercase mb-2">Your Experience</label>
+            <textarea id="review-comment" name="comment" rows="5" required
+              class="w-full border border-stone-300 px-4 py-3 text-sm focus:outline-none focus:border-amber-700"
+              placeholder="Tell us what you liked about this product..."></textarea>
+          </div>
+
+          <button type="submit"
+            class="w-full bg-stone-950 text-white py-4 text-sm font-bold tracking-[.2em] hover:bg-amber-800 transition">
+            SUBMIT REVIEW ?
+          </button>
+
+          <p class="text-xs text-stone-500 text-center">Your review will appear after admin approval.</p>
+        </form>
+      </div>
+
+    </div>
+  </section>
+
+</main>
+
+<footer class="bg-stone-950 text-stone-300 mt-16 py-9 text-center">
+  <p class="tracking-[.2em] font-bold text-sm">SINGH GARMENTS</p>
+  <p class="text-xs text-stone-500 mt-3">STYLE THAT SPEAKS FOR YOU.</p>
+</footer>
+
+<script>
+const variantSelect = document.getElementById('variant');
+if (variantSelect) {
+  const quantity = document.getElementById('quantity');
+  const stockText = document.getElementById('stockText');
+  const addButton = document.getElementById('addButton');
+
+  variantSelect.addEventListener('change', function () {
+    const option = this.options[this.selectedIndex];
+    const stock = Number(option.dataset.stock || 0);
+    quantity.max = stock;
+    quantity.value = 1;
+    quantity.disabled = stock < 1;
+    addButton.disabled = stock < 1;
+    stockText.textContent = stock > 0 ? stock + ' pieces available' : 'Choose a variant first';
+  });
+
+  quantity.addEventListener('change', function () {
+    const max = Number(this.max || 1);
+    this.value = Math.max(1, Math.min(Number(this.value) || 1, max));
+  });
+}
+</script>
+</body>
+</html>

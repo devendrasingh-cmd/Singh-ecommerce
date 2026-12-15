@@ -1,0 +1,272 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Checkout | SINGH GARMENTS</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@500;600;700&display=swap" rel="stylesheet">
+<style>
+body{font-family:'DM Sans',sans-serif;background:#f8f7f4}
+.serif{font-family:'Playfair Display',serif}
+.field{width:100%;background:#fff;border:1px solid #d6d3d1;padding:15px 16px;outline:none;transition:.2s}
+.field:focus{border-color:#92400e;box-shadow:0 0 0 2px #92400e12}
+</style>
+</head>
+<body class="text-stone-900">
+
+<div class="bg-stone-950 text-stone-200 text-center text-xs tracking-[.2em] py-3">
+  COMPLETE YOUR ORDER WITH CONFIDENCE
+</div>
+
+<header class="bg-white border-b border-stone-200">
+  <div class="max-w-7xl mx-auto px-5 md:px-10 h-20 flex items-center justify-between">
+    <a href="/" class="text-xl md:text-2xl font-bold tracking-[.16em]">
+      SINGH <span class="text-amber-700">GARMENTS</span>
+    </a>
+    <a href="{% url 'cart' %}" class="text-sm font-semibold hover:text-amber-700">← BACK TO BAG</a>
+  </div>
+</header>
+
+<main class="max-w-7xl mx-auto px-5 md:px-10 py-12 md:py-16">
+
+  <div class="mb-10">
+    <p class="text-xs tracking-[.25em] uppercase text-amber-800 font-bold">Almost Yours</p>
+    <h1 class="serif text-4xl md:text-5xl mt-3">Secure Checkout<span class="text-amber-700">.</span></h1>
+    <p class="text-sm text-stone-500 mt-3">Please enter your details to complete your purchase.</p>
+  </div>
+
+  <div class="grid lg:grid-cols-[1fr_380px] gap-8 items-start">
+
+    <section class="bg-white border border-stone-200 p-6 md:p-10">
+      <div class="flex items-center gap-4 mb-9">
+        <div class="w-11 h-11 bg-stone-950 text-white flex items-center justify-center">01</div>
+        <div>
+          <h2 class="serif text-2xl">Delivery Information</h2>
+          <p class="text-xs text-stone-500 mt-1">Where should we deliver your order?</p>
+        </div>
+      </div>
+
+      {% if error %}
+      <div class="bg-red-50 border border-red-200 text-red-700 px-4 py-3 mb-6 text-sm">
+        {{ error }}
+      </div>
+      {% endif %}
+
+      <form id="checkout-form" method="post" action="{% url 'checkout' %}" class="space-y-6">
+        {% csrf_token %}
+
+        <div>
+          <label for="customer_name" class="block text-xs font-bold tracking-widest uppercase mb-2">Full Name</label>
+          <input class="field" type="text" id="customer_name" name="customer_name"
+            placeholder="Enter your full name" maxlength="150" required autocomplete="name">
+        </div>
+
+        <div>
+          <label for="phone" class="block text-xs font-bold tracking-widest uppercase mb-2">Phone Number</label>
+          <input class="field" type="tel" id="phone" name="phone"
+            placeholder="Enter your phone number" maxlength="15" required autocomplete="tel">
+        </div>
+
+        <div>
+          <label for="email" class="block text-xs font-bold tracking-widest uppercase mb-2">Email Address</label>
+          <input class="field" type="email" id="email" name="email"
+            placeholder="Enter your email address" maxlength="254" required
+            autocomplete="email" value="{{ request.user.email|default:'' }}">
+        </div>
+
+        <div>
+          <label for="address" class="block text-xs font-bold tracking-widest uppercase mb-2">Complete Delivery Address</label>
+          <textarea class="field min-h-32 resize-y" id="address" name="address"
+            placeholder="House number, street, area, city, state and PIN code"
+            required autocomplete="street-address"></textarea>
+        </div>
+
+        <div class="border-t border-stone-200 pt-7">
+          <h3 class="text-xs font-bold tracking-widest uppercase mb-4">Payment Method</h3>
+
+          <label class="flex items-center gap-3 border border-stone-300 p-4 mb-3 cursor-pointer">
+            <input type="radio" name="payment_method" value="cod" checked>
+            <span>
+              <span class="block text-sm font-semibold">Cash on Delivery</span>
+              <span class="block text-xs text-stone-500 mt-1">Pay when your order arrives.</span>
+            </span>
+          </label>
+
+          <label class="flex items-center gap-3 border border-stone-300 p-4 mb-6 cursor-pointer">
+            <input type="radio" name="payment_method" value="razorpay">
+            <span>
+              <span class="block text-sm font-semibold">Online Payment ? Razorpay</span>
+              <span class="block text-xs text-stone-500 mt-1">Pay securely using UPI, cards, net banking and more.</span>
+            </span>
+          </label>
+
+          <button type="submit"
+            class="w-full bg-stone-950 text-white py-5 text-xs font-bold tracking-[.2em] hover:bg-amber-800 transition">
+            PLACE MY ORDER &nbsp; →
+          </button>
+          <p class="text-center text-xs text-stone-500 mt-4">Please verify your delivery details before placing your order.</p>
+        </div>
+      </form>
+    </section>
+
+    <aside class="bg-white border border-stone-200 p-6 md:p-8 lg:sticky lg:top-8">
+      <p class="text-xs tracking-[.2em] uppercase text-stone-500 font-bold">Your Purchase</p>
+      <h2 class="serif text-2xl mt-3">Order Summary</h2>
+
+      <div class="border-t border-stone-200 my-6"></div>
+
+      <div class="space-y-5 mt-6">
+        {% for item in items %}
+        <div class="flex gap-4 items-center">
+          <div class="w-16 h-20 bg-[#eeece7] flex-shrink-0 overflow-hidden">
+            {% if item.product.image %}
+              <img src="{{ item.product.image.url }}" alt="{{ item.product.name }}" class="w-full h-full object-cover">
+            {% else %}
+              <div class="w-full h-full flex items-center justify-center text-stone-400">?</div>
+            {% endif %}
+          </div>
+          <div class="min-w-0 flex-1">
+            <p class="font-semibold text-sm">{{ item.product.name }}</p>
+            <p class="text-xs text-stone-500 mt-1">Size: {{ item.variant.size }} ? {{ item.variant.color }}</p>
+            <p class="text-xs text-stone-500 mt-1">Qty: {{ item.quantity }} ? ?{{ item.price }}</p>
+          </div>
+          <p class="font-semibold text-sm whitespace-nowrap">?{{ item.subtotal }}</p>
+        </div>
+        {% endfor %}
+      </div>
+
+      <div class="border-t border-stone-200 my-6"></div>
+
+      <div class="flex justify-between items-center text-sm">
+        <span class="text-stone-600">Total items</span>
+        <span class="font-semibold">{{ items|length }}</span>
+      </div>
+
+      <div class="flex justify-between items-center mt-5">
+        <span class="font-semibold">Total payable</span>
+        <span class="serif text-3xl font-bold">?{{ total }}</span>
+      </div>
+
+      <a href="{% url 'cart' %}" class="block text-center border border-stone-300 py-4 mt-7 text-xs font-bold tracking-widest hover:bg-stone-950 hover:text-white transition">
+        REVIEW SHOPPING BAG
+      </a>
+
+      <div class="mt-8 pt-6 border-t border-stone-200">
+        <div class="flex gap-3 items-center mb-4">
+          <span class="text-xl">✧</span>
+          <p class="text-xs text-stone-600">Carefully selected fashion</p>
+        </div>
+        <div class="flex gap-3 items-center">
+          <span class="text-xl">♡</span>
+          <p class="text-xs text-stone-600">Thank you for choosing us</p>
+        </div>
+      </div>
+    </aside>
+
+  </div>
+</main>
+
+<footer class="bg-stone-950 text-stone-300 py-9 text-center mt-12">
+  <p class="tracking-[.2em] font-bold text-sm">SINGH GARMENTS</p>
+  <p class="text-xs text-stone-500 mt-3">STYLE THAT SPEAKS FOR YOU.</p>
+</footer>
+
+
+<script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+<script>
+(function () {
+  const form = document.getElementById('checkout-form');
+  if (!form) return;
+
+  form.addEventListener('submit', async function (event) {
+    const selected = form.querySelector('input[name="payment_method"]:checked');
+    if (!selected || selected.value !== 'razorpay') return;
+
+    event.preventDefault();
+
+    const button = form.querySelector('button[type="submit"]');
+    const originalText = button.textContent;
+    const csrf = form.querySelector('input[name="csrfmiddlewaretoken"]').value;
+
+    button.disabled = true;
+    button.textContent = 'CONNECTING TO PAYMENT...';
+
+    try {
+      const response = await fetch("{% url 'create_razorpay_order' %}", {
+        method: 'POST',
+        headers: {'X-CSRFToken': csrf},
+        body: new FormData(form),
+        credentials: 'same-origin'
+      });
+
+      const data = await response.json();
+      if (!response.ok) throw new Error(data.error || 'Unable to start payment.');
+      if (typeof Razorpay === 'undefined') throw new Error('Payment checkout could not load. Refresh and try again.');
+
+      const options = {
+        key: data.key,
+        amount: data.amount,
+        currency: data.currency,
+        name: 'SINGH GARMENTS',
+        description: 'Order payment',
+        order_id: data.razorpay_order_id,
+        prefill: {
+          name: data.customer_name,
+          email: data.email,
+          contact: data.phone
+        },
+        theme: {color: '#92400e'},
+        handler: async function (payment) {
+          try {
+            const payload = new FormData();
+            payload.append('order_id', data.internal_order_id);
+            payload.append('razorpay_payment_id', payment.razorpay_payment_id);
+            payload.append('razorpay_order_id', payment.razorpay_order_id);
+            payload.append('razorpay_signature', payment.razorpay_signature);
+
+            const verified = await fetch("{% url 'verify_razorpay_payment' %}", {
+              method: 'POST',
+              headers: {'X-CSRFToken': csrf},
+              body: payload,
+              credentials: 'same-origin'
+            });
+
+            const result = await verified.json();
+            if (!verified.ok || !result.success) {
+              throw new Error(result.error || 'Payment verification failed.');
+            }
+            window.location.assign(result.redirect_url);
+          } catch (error) {
+            alert(error.message);
+            button.disabled = false;
+            button.textContent = originalText;
+          }
+        },
+        modal: {
+          ondismiss: function () {
+            button.disabled = false;
+            button.textContent = originalText;
+          }
+        }
+      };
+
+      const checkout = new Razorpay(options);
+      checkout.on('payment.failed', function (failure) {
+        alert((failure.error && failure.error.description) || 'Payment failed. Please try again.');
+        button.disabled = false;
+        button.textContent = originalText;
+      });
+      checkout.open();
+
+    } catch (error) {
+      alert(error.message);
+      button.disabled = false;
+      button.textContent = originalText;
+    }
+  });
+})();
+</script>
+
+</body>
+</html>
