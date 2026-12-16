@@ -339,8 +339,91 @@ DISCOVER MORE →
 </div>
 </footer>
 
+
+<!-- SINGH GARMENTS FAQ CHATBOT -->
+<style>
+#sg-faq-chatbot{position:fixed;right:20px;bottom:20px;z-index:9999;font-family:Arial,sans-serif}
+#sg-chat-toggle{background:#92400e;color:white;border:0;border-radius:50%;width:60px;height:60px;font-size:25px;cursor:pointer;box-shadow:0 4px 15px #0003}
+#sg-chat-box{display:none;width:330px;max-width:calc(100vw - 30px);height:440px;background:white;border:1px solid #e7e5e4;border-radius:16px;box-shadow:0 8px 35px #0003;margin-bottom:12px;overflow:hidden;flex-direction:column}
+#sg-chat-header{background:#292524;color:white;padding:17px;font-weight:bold;display:flex;justify-content:space-between}
+#sg-chat-messages{padding:14px;overflow-y:auto;flex:1;background:#fafaf9;font-size:13px}
+.sg-msg{padding:10px 12px;border-radius:12px;margin:8px 0;max-width:90%;line-height:1.5}
+.sg-bot{background:#e7e5e4;color:#292524}
+.sg-user{background:#92400e;color:white;margin-left:auto}
+.sg-questions{padding:10px;display:flex;flex-wrap:wrap;gap:7px;border-top:1px solid #eee}
+.sg-question{background:white;border:1px solid #a8a29e;color:#44403c;border-radius:20px;padding:8px 10px;font-size:11px;cursor:pointer}
+.sg-question:hover{background:#92400e;color:white}
+@media(max-width:480px){#sg-faq-chatbot{right:12px;bottom:12px}}
+</style>
+
+<div id="sg-faq-chatbot">
+  <div id="sg-chat-box">
+    <div id="sg-chat-header">
+      <span>SINGH GARMENTS Support</span>
+      <button id="sg-chat-close" style="color:white;background:none;border:0;font-size:22px;cursor:pointer">×</button>
+    </div>
+    <div id="sg-chat-messages">
+      <div class="sg-msg sg-bot">Hello! 👋 Welcome to SINGH GARMENTS. How can I help you today?</div>
+    </div>
+    <div class="sg-questions">
+      <button class="sg-question" data-question="order">Place an order</button>
+      <button class="sg-question" data-question="payment">Payment methods</button>
+      <button class="sg-question" data-question="delivery">Delivery time</button>
+      <button class="sg-question" data-question="return">Return & Refund</button>
+      <button class="sg-question" data-question="tracking">Track my order</button>
+      <button class="sg-question" data-question="contact">Contact support</button>
+    </div>
+  </div>
+  <button id="sg-chat-toggle" aria-label="Open FAQ chat">💬</button>
+</div>
+
+<script>
+(function(){
+ const box=document.getElementById('sg-chat-box');
+ const toggle=document.getElementById('sg-chat-toggle');
+ const close=document.getElementById('sg-chat-close');
+ const messages=document.getElementById('sg-chat-messages');
+
+ toggle.addEventListener('click',()=>{
+   box.style.display='flex';
+   toggle.style.display='none';
+ });
+ close.addEventListener('click',()=>{
+   box.style.display='none';
+   toggle.style.display='block';
+ });
+
+ const answers={
+  order:"To place an order, login to your account, select a product, add it to your bag and proceed to checkout.",
+  payment:"You can pay using the payment options displayed at checkout. Available options depend on the payment gateway.",
+  delivery:"Delivery time depends on your location. Please check the delivery details shown during checkout.",
+  return:"Please contact our support team with your order details to ask about return or refund eligibility. Our applicable return policy will apply.",
+  tracking:"Please login to your account and check your order details for available order status information.",
+  contact:"Please use the contact details provided on our website to reach SINGH GARMENTS support."
+ };
+
+ document.querySelectorAll('.sg-question').forEach(button=>{
+  button.addEventListener('click',()=>{
+   const key=button.dataset.question;
+   const user=document.createElement('div');
+   user.className='sg-msg sg-user';
+   user.textContent=button.textContent;
+   messages.appendChild(user);
+
+   const reply=document.createElement('div');
+   reply.className='sg-msg sg-bot';
+   reply.textContent=answers[key];
+   messages.appendChild(reply);
+   messages.scrollTop=messages.scrollHeight;
+  });
+ });
+})();
+</script>
+<!-- END SINGH GARMENTS FAQ CHATBOT -->
+
 </body>
 </html>
+
 
 
 
