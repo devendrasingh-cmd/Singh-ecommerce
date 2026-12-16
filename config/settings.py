@@ -155,8 +155,8 @@ MAILERS = {
 DEFAULT_FROM_EMAIL = env('DEFAULT_FROM_EMAIL', default=env('SMTP_USERNAME', default=''))
 
 # Customer authentication redirects
-LOGIN_REDIRECT_URL = '/account/'
-LOGOUT_REDIRECT_URL = '/'
+LOGIN_REDIRECT_URL = '/'
+LOGOUT_REDIRECT_URL = '/login/'
 
 LOGIN_URL = '/login/'
 

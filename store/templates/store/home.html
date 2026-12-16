@@ -20,42 +20,89 @@ body{font-family:'DM Sans',sans-serif;background:#f8f7f4}
 DISCOVER YOUR STYLE · SINGH GARMENTS
 </div>
 
-<header class="bg-white border-b border-stone-200 sticky top-0 z-40">
-<div class="max-w-7xl mx-auto px-5 md:px-10 h-20 flex items-center justify-between gap-4">
 
-<a href="/" class="text-lg md:text-2xl font-bold tracking-[.14em] whitespace-nowrap">
-SINGH <span class="text-amber-700">GARMENTS</span>
-</a>
+<header class="bg-white border-b border-stone-200 sticky top-0 z-50">
+  <div class="max-w-7xl mx-auto px-4 md:px-10 min-h-16 md:h-20 flex items-center justify-between gap-3">
+    <a href="/" class="text-base sm:text-lg md:text-2xl font-bold tracking-[.10em] whitespace-nowrap">
+      SINGH <span class="text-amber-700">GARMENTS</span>
+    </a>
 
-<nav class="hidden md:flex items-center gap-3 text-[10px] font-bold tracking-widest whitespace-nowrap flex-shrink-0">
-<a href="#home" class="hover:text-amber-800">HOME</a>
-<a href="#men" class="hover:text-amber-800">MEN</a>
-<a href="#women" class="hover:text-amber-800">WOMEN</a>
-<a href="#kids" class="hover:text-amber-800">KIDS</a>
-<a href="#collection" class="hover:text-amber-800">COLLECTION</a>
-<a href="{% url 'wishlist' %}" class="hover:text-amber-800">WISHLIST</a>
-{% if user.is_authenticated %}
-<a href="{% url 'account' %}" class="hover:text-amber-800">ACCOUNT</a>
-<form method="POST" action="{% url 'logout' %}" class="inline flex-shrink-0">
-    {% csrf_token %}
-    <button type="submit" class="hover:text-amber-800">LOGOUT</button>
-</form>
-{% else %}
-<a href="{% url 'login' %}" class="hover:text-amber-800">LOGIN</a>
-<a href="{% url 'register' %}" class="hover:text-amber-800">REGISTER</a>
-{% endif %}
-</nav>
+    <nav class="hidden md:flex items-center gap-3 text-[10px] font-bold tracking-widest whitespace-nowrap">
+      <a href="#home">HOME</a>
+      <a href="#men">MEN</a>
+      <a href="#women">WOMEN</a>
+      <a href="#kids">KIDS</a>
+      <a href="#collection">COLLECTION</a>
+      <a href="{% url 'wishlist' %}">WISHLIST</a>
+      {% if user.is_authenticated %}
+      <a href="{% url 'account' %}">ACCOUNT</a>
+      <form method="POST" action="{% url 'logout' %}" class="inline">
+        {% csrf_token %}
+        <button type="submit">LOGOUT</button>
+      </form>
+      {% else %}
+      <a href="{% url 'login' %}">LOGIN</a>
+      <a href="{% url 'register' %}">REGISTER</a>
+      {% endif %}
+    </nav>
 
-<form action="{% url 'search_products' %}" method="get" class="hidden lg:flex flex-shrink-0 items-center border border-stone-300 bg-white">
-    <input type="search" name="q" placeholder="Search collection..." class="w-36 px-3 py-3 text-xs outline-none bg-transparent" />
-    <button type="submit" class="px-4 py-3 text-xs tracking-widest bg-stone-950 text-white hover:bg-amber-800 transition">SEARCH</button>
-</form>
-<a href="{% url 'cart' %}" class="border border-stone-300 px-3 md:px-4 py-3 text-xs font-bold tracking-widest whitespace-nowrap flex-shrink-0 hover:bg-stone-950 hover:text-white transition">
-MY BAG ↗
-</a>
+    <div class="flex items-center gap-2">
+      <a href="{% url 'cart' %}" class="border border-stone-300 px-3 py-2.5 text-[10px] sm:text-xs font-bold whitespace-nowrap">
+        MY BAG ?
+      </a>
+      <button id="mobile-menu-button" type="button"
+        class="md:hidden w-10 h-10 border border-stone-300 flex flex-col items-center justify-center gap-1.5"
+        aria-label="Open navigation menu" aria-expanded="false" aria-controls="mobile-menu">
+        <span class="block w-5 h-0.5 bg-stone-900"></span>
+        <span class="block w-5 h-0.5 bg-stone-900"></span>
+        <span class="block w-5 h-0.5 bg-stone-900"></span>
+      </button>
+    </div>
+  </div>
 
-</div>
+  <div id="mobile-menu" class="hidden md:hidden border-t border-stone-200 bg-white px-5 py-4">
+    <nav class="flex flex-col text-sm font-bold tracking-widest">
+      <a class="py-3 border-b border-stone-100" href="#home">HOME</a>
+      <a class="py-3 border-b border-stone-100" href="#men">MEN</a>
+      <a class="py-3 border-b border-stone-100" href="#women">WOMEN</a>
+      <a class="py-3 border-b border-stone-100" href="#kids">KIDS</a>
+      <a class="py-3 border-b border-stone-100" href="#collection">COLLECTION</a>
+      <a class="py-3 border-b border-stone-100" href="{% url 'wishlist' %}">WISHLIST</a>
+      {% if user.is_authenticated %}
+      <a class="py-3 border-b border-stone-100" href="{% url 'account' %}">ACCOUNT</a>
+      <form method="POST" action="{% url 'logout' %}" class="py-3">
+        {% csrf_token %}
+        <button type="submit">LOGOUT</button>
+      </form>
+      {% else %}
+      <a class="py-3 border-b border-stone-100" href="{% url 'login' %}">LOGIN</a>
+      <a class="py-3" href="{% url 'register' %}">REGISTER</a>
+      {% endif %}
+    </nav>
+  </div>
 </header>
+
+<script>
+document.addEventListener("DOMContentLoaded", function () {
+  const button = document.getElementById("mobile-menu-button");
+  const menu = document.getElementById("mobile-menu");
+  if (button && menu) {
+    button.addEventListener("click", function () {
+      const isOpen = !menu.classList.contains("hidden");
+      menu.classList.toggle("hidden");
+      button.setAttribute("aria-expanded", String(!isOpen));
+      button.setAttribute("aria-label", isOpen ? "Open navigation menu" : "Close navigation menu");
+    });
+    menu.querySelectorAll("a").forEach(function (link) {
+      link.addEventListener("click", function () {
+        menu.classList.add("hidden");
+        button.setAttribute("aria-expanded", "false");
+      });
+    });
+  }
+});
+</script>
+
 <form action="{% url 'search_products' %}" method="get" class="lg:hidden px-5 py-3 bg-[#f8f6f1]">
     <div class="flex border border-stone-300 bg-white">
         <input type="search" name="q" placeholder="Search Men, Women, Kids..." class="flex-1 min-w-0 px-4 py-3 text-sm outline-none bg-transparent" />
